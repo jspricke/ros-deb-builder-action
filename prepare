@@ -61,9 +61,13 @@ sudo DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends pytho
 echo "Setup build environment"
 
 mkdir -p "$HOME/.cache/sbuild"
-mmdebstrap --variant=buildd --include=apt,ccache,ca-certificates --arch="$DEB_ARCH" \
-  --customize-hook='chroot "$1" update-ccache-symlinks' \
-  --components=main,universe "$DEB_DISTRO" "$HOME/.cache/sbuild/$DEB_DISTRO-$DEB_ARCH.tar"
+if [ -n "$CHROOT_TARBALL" ]; then
+  cp "$CHROOT_TARBALL" "$HOME/.cache/sbuild/$DEB_DISTRO-$DEB_ARCH.tar"
+else
+  mmdebstrap --variant=buildd --include=apt,ccache,ca-certificates --arch="$DEB_ARCH" \
+    --customize-hook='chroot "$1" update-ccache-symlinks' \
+    --components=main,universe "$DEB_DISTRO" "$HOME/.cache/sbuild/$DEB_DISTRO-$DEB_ARCH.tar"
+fi
 
 ccache --zero-stats --max-size=10.0G
 

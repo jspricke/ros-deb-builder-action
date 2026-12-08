@@ -61,6 +61,11 @@ Note that you need to list downstream dependencies of skipped packages in additi
 
 Do not check out the repository. This allows you to manually construct a repos file or workspace.
 
+## `CHROOT_TARBALL`
+
+Path to a chroot tarball for sbuild to use instead of creating one with mmdebstrap.
+For example, this would allow users to create the chroot once, and share it across jobs.
+
 ## `GITHUB_TOKEN`
 
 Set to `${{ secrets.GITHUB_TOKEN }}` to deploy to a `$DEB_DISTRO-$ROS_DISTRO-$DEB_ARCH` branch in the same repo.
